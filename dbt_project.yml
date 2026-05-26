@@ -1,0 +1,39 @@
+name: listing_analytics
+version: '1.0.0'
+config-version: 2
+
+profile: listing_analytics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["example_queries"]
+
+models:
+  listing_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  listing_analytics:
+    calendar:
+      +column_types:
+        LISTING_ID: varchar
+        DATE: varchar
+        AVAILABLE: varchar
+        RESERVATION_ID: varchar
+        PRICE: varchar
+        MINIMUM_NIGHTS: varchar
+        MAXIMUM_NIGHTS: varchar
+    listings:
+      +column_types:
+        ID: varchar
+        HOST_ID: varchar
+        HOST_SINCE: varchar
+        ACCOMMODATES: varchar
+        BEDROOMS: varchar
+        BEDS: varchar
+        PRICE: varchar
+        NUMBER_OF_REVIEWS: varchar
+        REVIEW_SCORES_RATING: varchar

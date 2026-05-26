@@ -1,0 +1,10 @@
+LISTING_ID,CHANGE_AT,AMENITIES
+1001,2020-01-01 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Heating"", ""Essentials""]"
+1001,2021-08-01 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Heating"", ""Essentials"", ""Coffee maker""]"
+1002,2020-01-01 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Lockbox"", ""First aid kit"", ""Heating"", ""Essentials""]"
+1002,2022-02-01 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Lockbox"", ""Heating"", ""Essentials""]"
+1003,2019-06-01 00:00:00.000000000,"[""Wifi"", ""Lockbox"", ""First aid kit"", ""Heating"", ""Essentials""]"
+1003,2022-06-01 00:00:00.000000000,"[""Wifi"", ""Lockbox"", ""Heating"", ""Essentials""]"
+1004,2020-01-01 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Lockbox"", ""First aid kit"", ""Dishwasher"", ""Essentials""]"
+1005,2020-01-01 00:00:00.000000000,"[""Wifi"", ""Heating"", ""Essentials""]"
+1005,2021-06-15 00:00:00.000000000,"[""Wifi"", ""Air conditioning"", ""Heating"", ""Essentials""]"

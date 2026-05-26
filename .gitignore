@@ -1,0 +1,9 @@
+target/
+logs/
+dbt_packages/
+*.duckdb
+.DS_Store
+__MACOSX/
+.env
+profiles.yml
+package-lock.yml

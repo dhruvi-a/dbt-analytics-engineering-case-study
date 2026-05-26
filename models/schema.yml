@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_listings
+    description: "Staged listings. Grain: 1 row per listing_id."
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+          - unique
+
+
+  - name: stg_calendar
+    description: "Staged calendar. Grain: 1 row per listing_id per date."
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+      - name: date
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - listing_id
+            - date
+
+  - name: stg_amenities_changelog
+    description: "Amenities changelog events. Grain: 1 row per listing_id per change_at."
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+      - name: change_at
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - listing_id
+            - change_at
+
+  - name: mart_daily_listing
+    description: "Daily listing mart. Grain: 1 row per listing_id per date."
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+      - name: date
+        tests:
+          - not_null
+      - name: revenue
+        tests:
+          - not_null
+      - name: has_air_conditioning
+        tests:
+          - not_null
+      - name: has_lockbox
+        tests:
+          - not_null
+      - name: has_first_aid_kit
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - listing_id
+            - date
+
+  - name: int_amenities_scd
+    description: "Amenity-level SCD intervals. Grain: 1 row per listing_id, amenity, valid_from."
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+      - name: amenity
+        tests:
+          - not_null
+      - name: valid_from
+        tests:
+          - not_null
+      - name: valid_to
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - listing_id
+            - amenity
+            - valid_from
