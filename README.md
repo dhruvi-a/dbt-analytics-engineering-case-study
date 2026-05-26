@@ -89,7 +89,7 @@ The `seeds/` folder contains small synthetic CSV files created for demonstration
 is not from a real company or customer system.
 
 | File | Rows | Purpose |
-|---|---:|---|
+|---|---|---|
 | `listings.csv` | 5 | One row per listing with neighborhood, amenities, and price |
 | `calendar.csv` | 44 | Daily availability and reservation events across two years |
 | `amenities_changelog.csv` | 9 | Amenity change events used to build SCD2 intervals |
