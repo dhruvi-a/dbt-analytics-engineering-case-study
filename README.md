@@ -69,7 +69,7 @@ In production I would:
 - Add source freshness checks so stale upstream tables surface as failures before they corrupt the mart
 - Drive incremental logic off an ingestion timestamp or watermark if one is available, rather than `max(date)`
 - Add a backfill mechanism for late bulk corrections that fall outside the lookback window
-- Use warehouse-specific partitioning and clustering (e.g. partition by `date` on BigQuery/Snowflake)
+  - Use warehouse-specific optimization strategies, such as partitioning in BigQuery or clustering keys in Snowflake.
 - Document table ownership, SLA, and downstream dependencies in the dbt model `description` fields
 
 ## Example queries
@@ -89,7 +89,7 @@ The `seeds/` folder contains small synthetic CSV files created for demonstration
 is not from a real company or customer system.
 
 | File | Rows | Purpose |
-|---|---|---|
+|---|---:|---|
 | `listings.csv` | 5 | One row per listing with neighborhood, amenities, and price |
 | `calendar.csv` | 44 | Daily availability and reservation events across two years |
 | `amenities_changelog.csv` | 9 | Amenity change events used to build SCD2 intervals |
